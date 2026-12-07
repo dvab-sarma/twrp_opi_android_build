@@ -44,15 +44,16 @@ def mangle_default_prop(prop):
     val = prop.get("persist.sys.usb.config")
     if "adb" not in val:
       if val == "":
-        val = "adb"
+        #change here
+        val = "none"
       else:
-        val = val + ",adb"
-      prop.put("persist.sys.usb.config", val)
+        val = val + ",none"
+      prop.put("persist.sys.usb.config", "none")
   # UsbDeviceManager expects a value here.  If it doesn't get it, it will
   # default to "adb". That might not the right policy there, but it's better
   # to be explicit.
   if not prop.get("persist.sys.usb.config"):
-    prop.put("persist.sys.usb.config", "none");
+    prop.put("persist.sys.usb.config", "none")
 
 def validate(prop):
   """Validate the properties.
